@@ -28,7 +28,9 @@ This includes only a few MSIDs from the `acis4eng` content type.
 (ska3-test) neptune$ mkdir test_sync
 (ska3-test) neptune$ cd test_sync
 
-(ska3-test) neptune$ rsync -av kadi.cfa.harvard.edu:/proj/sot/ska/data/cheta/test_sync/ ./
+<HOST> below can be either `chimchim` or `kadi` or `ccosmos`.
+
+(ska3-test) neptune$ rsync -av <HOST>:/proj/sot/ska/data/cheta/test_sync/ ./
 aldcroft@kadi.cfa.harvard.edu's password:
 receiving file list ... done
 ./
