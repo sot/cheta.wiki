@@ -17,6 +17,8 @@ The `sync` branch is based off of `master` which includes the merged [cheta #159
 `Ska.engarchive` and `cheta`.  I tested this on my Windows 10, fingers crossed
 it works on the FOT laptops.
 
+NOTE: this branch is currently installed on ska3-test on HEAD linux (`/proj/sot/ska3/test`).
+
 ### Get a micro-version of the full archive for testing
 
 This includes only a few MSIDs from the `acis4eng` content type.
