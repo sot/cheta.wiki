@@ -11,6 +11,10 @@ into Window-ese.
 In your usual platform-dependent fashion, install the `sync` branch of
 the `eng_archive` repo to a local dev installation of Ska3.
 
+The `sync` branch is based off of `master` which includes the merged [cheta #159](https://github.com/sot/eng_archive/pull/159) PR that does a dual-install to both 
+`Ska.engarchive` and `cheta`.  I tested this on my Windows 10, fingers crossed
+it works on the FOT laptops.
+
 ### Get a micro-version of the full archive for testing
 
 This includes only a few MSIDs from the `acis4eng` content type.
