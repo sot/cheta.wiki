@@ -6,6 +6,8 @@ maintaining a copy of the cheta archive using the new sync infrastructure.
 The steps are written for Mac/linux, and probably need some translation
 into Window-ese.
 
+This was done using [8e2fc909](https://github.com/sot/eng_archive/tree/8e2fc909970898df869f7963f8261df5f18635cd).
+
 ### Install
 
 In your usual platform-dependent fashion, install the `sync` branch of
