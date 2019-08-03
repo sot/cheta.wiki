@@ -6,7 +6,7 @@ maintaining a copy of the cheta archive using the new sync infrastructure.
 The steps are written for Mac/linux, and probably need some translation
 into Window-ese.
 
-This was done using [8e2fc909](https://github.com/sot/eng_archive/tree/8e2fc909970898df869f7963f8261df5f18635cd).
+This was done using [0043f31](https://github.com/sot/eng_archive/tree/0043f31).
 
 ### Install
 
@@ -91,18 +91,18 @@ In [5]: from Ska.engarchive import fetch
 fetch: using ENG_ARCHIVE=/Users/aldcroft/tmp/test_sync for archive path
 
 In [6]: fetch.get_time_range('1wrat', format='fits')
-Out[6]: ('1999-12-31T22:41:37.260', '2019-07-10T01:08:20.170')
+Out[6]: ('1999-12-31T22:41:37.260', '2019-07-20T00:18:20.222')
 
-In [7]: dat = fetch.Msid('1wrat', '2019-07-08')
+In [7]: dat = fetch.Msid('1wrat', '2019-07-18')
 
 In [8]: dat.plot()
 
-In [9]: dat = fetch.Msid('1wrat', '2019-07-08', stat='5min')
+In [9]: dat = fetch.Msid('1wrat', '2019-07-18', stat='5min')
 
-In [10]: dat = fetch.Msid('1wrat', '2019-07-08', stat='daily')
+In [10]: dat = fetch.Msid('1wrat', '2019-07-18', stat='daily')
 ```
 
-### Now update the archive by a couple of days through 2019-07-12
+### Now update the archive by a couple of days through 2019-07-22
 
 You need to be on the OCC or SI VPN to see `icxc`.  The code can also do the update using a
 sync repository on local disk, but in practice this is mostly just for testing.
@@ -116,33 +116,29 @@ not supply this, in which case it applies all available sync data to bring the l
 archive up to date.
 
 ```
-(ska3-test) neptune$ python -m cheta.update_client_archive --date-stop 2019-07-12 --log-level=20
-
+(ska3-test) neptune$ python -m cheta.update_client_archive --date-stop 2019-07-22 --log-level=20
 fetch: using ENG_ARCHIVE=/Users/aldcroft/tmp/test_sync for archive path
-2019-07-26 10:58:16,628 
-2019-07-26 10:58:16,628 Processing full data for acis4eng
-2019-07-26 10:58:16,741 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 10:58:17,087 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-09T0331z/full.pkl.gz
-2019-07-26 10:58:17,268 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-11T0208z/full.pkl.gz
-2019-07-26 10:58:17,509 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-12T0548z/full.pkl.gz
-2019-07-26 10:58:17,580 
-2019-07-26 10:58:17,580 Processing 5min data for acis4eng
-2019-07-26 10:58:17,669 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 10:58:17,868 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-08T0051z/5min.pkl.gz
-2019-07-26 10:58:18,036 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-08T1150z/5min.pkl.gz
-2019-07-26 10:58:18,156 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-09T0331z/5min.pkl.gz
-2019-07-26 10:58:18,297 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-11T0208z/5min.pkl.gz
-2019-07-26 10:58:18,429 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-12T0548z/5min.pkl.gz
-2019-07-26 10:58:18,479 
-2019-07-26 10:58:18,479 Processing daily data for acis4eng
-2019-07-26 10:58:18,565 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 10:58:18,778 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-03T2038z/daily.pkl.gz
-2019-07-26 10:58:18,935 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-04T1812z/daily.pkl.gz
-2019-07-26 10:58:19,090 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-08T0051z/daily.pkl.gz
-2019-07-26 10:58:19,231 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-08T1150z/daily.pkl.gz
-2019-07-26 10:58:19,407 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-09T0331z/daily.pkl.gz
-2019-07-26 10:58:19,577 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-11T0208z/daily.pkl.gz
-2019-07-26 10:58:19,819 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-12T0548z/daily.pkl.gz
+2019-08-03 13:07:59,216 
+2019-08-03 13:07:59,216 Processing full data for acis4eng
+2019-08-03 13:07:59,390 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:07:59,924 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-20T0018z/full.pkl.gz
+2019-08-03 13:08:00,163 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-21T1339z/full.pkl.gz
+2019-08-03 13:08:00,232 
+2019-08-03 13:08:00,232 Processing 5min data for acis4eng
+2019-08-03 13:08:00,310 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:08:00,433 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-15T1209z/5min.pkl.gz
+2019-08-03 13:08:00,598 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-17T0147z/5min.pkl.gz
+2019-08-03 13:08:00,784 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-18T1323z/5min.pkl.gz
+2019-08-03 13:08:00,917 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-20T0018z/5min.pkl.gz
+2019-08-03 13:08:01,046 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-21T1339z/5min.pkl.gz
+2019-08-03 13:08:01,085 
+2019-08-03 13:08:01,085 Processing daily data for acis4eng
+2019-08-03 13:08:01,176 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:08:01,325 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-15T1209z/daily.pkl.gz
+2019-08-03 13:08:01,463 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-17T0147z/daily.pkl.gz
+2019-08-03 13:08:01,638 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-18T1323z/daily.pkl.gz
+2019-08-03 13:08:01,813 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-20T0018z/daily.pkl.gz
+2019-08-03 13:08:02,007 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-21T1339z/daily.pkl.gz
 ```
 
 ### Now check that it got data
@@ -158,88 +154,69 @@ In [1]: from cheta import fetch
 fetch: using ENG_ARCHIVE=/Users/aldcroft/tmp/test_sync for archive path
 
 In [2]: fetch.get_time_range('1wrat', format='fits')
-Out[2]: ('1999-12-31T22:41:37.260', '2019-07-13T11:59:43.388')
+Out[2]: ('1999-12-31T22:41:37.260', '2019-07-23T01:01:49.837')
 
-In [3]: dat = fetch.Msid('1wrat', '2019-07-08')
+In [3]: dat = fetch.Msid('1wrat', '2019-07-18')
 
 In [4]: dat.plot()
 ```
 
-### Update again through 2019-07-14
+### Update again through 2019-07-24
 
 This time it only downloads the required data.  (The fact that it reads the same index file 3 times will be fixed).
 
 ```
-(ska3-test) neptune$ python -m cheta.update_client_archive --date-stop 2019-07-14 --log-level=20
+(ska3-test) neptune$ python -m cheta.update_client_archive --date-stop 2019-07-24 --log-level=20
 fetch: using ENG_ARCHIVE=/Users/aldcroft/tmp/test_sync for archive path
-2019-07-26 11:01:17,931 
-2019-07-26 11:01:17,931 Processing full data for acis4eng
-2019-07-26 11:01:18,044 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 11:01:18,425 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-13T1754z/full.pkl.gz
-2019-07-26 11:01:18,493 
-2019-07-26 11:01:18,493 Processing 5min data for acis4eng
-2019-07-26 11:01:18,578 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 11:01:18,694 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-13T1754z/5min.pkl.gz
-2019-07-26 11:01:18,734 
-2019-07-26 11:01:18,734 Processing daily data for acis4eng
-2019-07-26 11:01:18,812 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 11:01:18,937 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-13T1754z/daily.pkl.gz
+2019-08-03 13:10:37,412 
+2019-08-03 13:10:37,412 Processing full data for acis4eng
+2019-08-03 13:10:37,516 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:10:37,977 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-23T0102z/full.pkl.gz
+2019-08-03 13:10:38,046 
+2019-08-03 13:10:38,046 Processing 5min data for acis4eng
+2019-08-03 13:10:38,134 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:10:38,240 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-23T0102z/5min.pkl.gz
+2019-08-03 13:10:38,284 
+2019-08-03 13:10:38,284 Processing daily data for acis4eng
+2019-08-03 13:10:38,370 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:10:38,470 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-23T0102z/daily.pkl.gz
 ```
 
 ### Bring local archive up to date
 
-This is the normal calling pattern (except that in the final release there will be a
-script `cheta_update_client_archive` that is installed in the path with `python` or `ipython`).
-
-NOTE: there is a bug in the way the sync data are written out for daily stats, probably some off-by-one.
-The good news is that the code which applies the sync data is careful to check integrity and
-crash out in case of a problem.  Users should never see this, but the archive won't get corrupted
-if they do.
+This is the normal calling pattern.  Note the use of the command line script
+`cheta_update_client_archive` that is installed in the same path with `python` or `ipython`.
 
 ```
-(ska3-test) neptune$ python -m cheta.update_client_archive --log-level=20
-fetch: using ENG_ARCHIVE=/Users/aldcroft/tmp/test_sync for archive path
-2019-07-26 11:01:53,358 
-2019-07-26 11:01:53,358 Processing full data for acis4eng
-2019-07-26 11:01:53,464 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 11:01:53,878 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-15T0442z/full.pkl.gz
-2019-07-26 11:01:54,112 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-16T2335z/full.pkl.gz
-2019-07-26 11:01:54,379 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-18T0503z/full.pkl.gz
-2019-07-26 11:01:54,646 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-19T1319z/full.pkl.gz
-2019-07-26 11:01:54,893 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-21T0005z/full.pkl.gz
-2019-07-26 11:01:55,119 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-22T0533z/full.pkl.gz
-2019-07-26 11:01:55,338 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-24T0343z/full.pkl.gz
-2019-07-26 11:01:55,571 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-25T0726z/full.pkl.gz
-2019-07-26 11:01:55,630 
-2019-07-26 11:01:55,630 Processing 5min data for acis4eng
-2019-07-26 11:01:55,714 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 11:01:55,821 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-15T0442z/5min.pkl.gz
-2019-07-26 11:01:55,998 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-16T2335z/5min.pkl.gz
-2019-07-26 11:01:56,140 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-18T0503z/5min.pkl.gz
-2019-07-26 11:01:56,306 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-19T1319z/5min.pkl.gz
-2019-07-26 11:01:56,440 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-21T0005z/5min.pkl.gz
-2019-07-26 11:01:56,575 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-22T0533z/5min.pkl.gz
-2019-07-26 11:01:56,727 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-24T0343z/5min.pkl.gz
-2019-07-26 11:01:56,875 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-25T0726z/5min.pkl.gz
-2019-07-26 11:01:56,916 
-2019-07-26 11:01:56,916 Processing daily data for acis4eng
-2019-07-26 11:01:57,005 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
-2019-07-26 11:01:57,124 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-15T0442z/daily.pkl.gz
-2019-07-26 11:01:57,299 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-16T2335z/daily.pkl.gz
-2019-07-26 11:01:57,494 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-18T0503z/daily.pkl.gz
-2019-07-26 11:01:57,595 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-19T1319z/daily.pkl.gz
-Traceback (most recent call last):
-  File "/Users/aldcroft/miniconda3/envs/ska3-test/lib/python3.6/runpy.py", line 193, in _run_module_as_main
-    "__main__", mod_spec)
-  File "/Users/aldcroft/miniconda3/envs/ska3-test/lib/python3.6/runpy.py", line 85, in _run_code
-    exec(code, run_globals)
-  File "/Users/aldcroft/miniconda3/envs/ska3-test/lib/python3.6/site-packages/cheta/update_client_archive.py", line 422, in <module>
-    main()
-  File "/Users/aldcroft/miniconda3/envs/ska3-test/lib/python3.6/site-packages/cheta/update_client_archive.py", line 418, in main
-    sync_stat_archive(opt, sync_files, fetch.msid_files, logger, content, stat)
-  File "/Users/aldcroft/miniconda3/envs/ska3-test/lib/python3.6/site-packages/cheta/update_client_archive.py", line 274, in sync_stat_archive
-    append_stat_col(dat, stat_file, msid, date_id, opt, logger)
-  File "/Users/aldcroft/miniconda3/envs/ska3-test/lib/python3.6/site-packages/cheta/update_client_archive.py", line 316, in append_stat_col
-    raise ValueError(f'ERROR: unexpected discontinuity '
-ValueError: ERROR: unexpected discontinuity row0 7139 != len 7138
+(ska3-test) neptune$ cheta_update_client_archive --log-level=20
+2019-08-03 13:11:27,211 
+2019-08-03 13:11:27,211 Processing full data for acis4eng
+2019-08-03 13:11:27,327 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:11:27,741 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-24T1328z/full.pkl.gz
+2019-08-03 13:11:27,993 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-26T0139z/full.pkl.gz
+2019-08-03 13:11:28,205 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-27T1347z/full.pkl.gz
+2019-08-03 13:11:28,430 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-29T0125z/full.pkl.gz
+2019-08-03 13:11:28,688 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-30T1330z/full.pkl.gz
+2019-08-03 13:11:28,911 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-08-01T0026z/full.pkl.gz
+2019-08-03 13:11:29,110 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-08-02T0348z/full.pkl.gz
+2019-08-03 13:11:29,165 
+2019-08-03 13:11:29,165 Processing 5min data for acis4eng
+2019-08-03 13:11:29,244 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:11:29,340 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-24T1328z/5min.pkl.gz
+2019-08-03 13:11:29,475 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-26T0139z/5min.pkl.gz
+2019-08-03 13:11:29,607 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-27T1347z/5min.pkl.gz
+2019-08-03 13:11:29,743 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-29T0125z/5min.pkl.gz
+2019-08-03 13:11:29,890 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-30T1330z/5min.pkl.gz
+2019-08-03 13:11:30,101 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-08-01T0026z/5min.pkl.gz
+2019-08-03 13:11:30,260 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-08-02T0348z/5min.pkl.gz
+2019-08-03 13:11:30,301 
+2019-08-03 13:11:30,301 Processing daily data for acis4eng
+2019-08-03 13:11:30,391 Reading index file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/index.ecsv
+2019-08-03 13:11:30,478 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-24T1328z/daily.pkl.gz
+2019-08-03 13:11:30,715 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-26T0139z/daily.pkl.gz
+2019-08-03 13:11:30,918 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-27T1347z/daily.pkl.gz
+2019-08-03 13:11:31,147 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-29T0125z/daily.pkl.gz
+2019-08-03 13:11:31,329 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-07-30T1330z/daily.pkl.gz
+2019-08-03 13:11:31,513 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-08-01T0026z/daily.pkl.gz
+2019-08-03 13:11:31,684 Reading update date file https://icxc.cfa.harvard.edu/aspect/cheta/sync/acis4eng/2019-08-02T0348z/daily.pkl.gz
 ```
