@@ -10,12 +10,8 @@ This was done using [0043f31](https://github.com/sot/eng_archive/tree/0043f31).
 
 ### Install
 
-In your usual platform-dependent fashion, install the `sync` branch of
+In your usual platform-dependent fashion, install the `master` branch of
 the `eng_archive` repo to a local dev installation of Ska3.
-
-The `sync` branch is based off of `master` which includes the merged [cheta #159](https://github.com/sot/eng_archive/pull/159) PR that does a dual-install to both 
-`Ska.engarchive` and `cheta`.  I tested this on my Windows 10, fingers crossed
-it works on the FOT laptops.
 
 NOTE: this branch is currently installed on ska3-test on HEAD linux (`/proj/sot/ska3/test`).
 
