@@ -28,4 +28,16 @@ received and followed separate instructions for syncing and activating the `dev`
 A prerequisite for all of this is to have a standalone Ska3 environment installed and running
 on your machine, with a `$SKA` environment variable defined
 and pointing to a directory with a `data/` subdirectory. 
-This is covered in the [Ska3 runtime environment for users](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-users) wiki. 
+This is covered in the [Ska3 runtime environment for users](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-users) wiki.
+
+First, make a directory called `cheta-local` in your HOME directory, and define a PYTHONLOCAL environment
+variable using either `bash` or `tcsh` syntax:
+```
+mkdir $HOME/cheta-local
+export PYTHONLOCAL=$HOME/cheta-local  # bash
+       -- OR --
+setenv PYTHONLOCAL $HOME/cheta-local  # tcsh
+
+pip install -e git://github.com/{ username }/{ reponame }.git@{ tag name }#egg={ desired egg name }
+```
+
