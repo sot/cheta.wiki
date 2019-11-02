@@ -30,14 +30,24 @@ on your machine, with a `$SKA` environment variable defined
 and pointing to a directory with a `data/` subdirectory. 
 This is covered in the [Ska3 runtime environment for users](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-users) wiki.
 
-First, make a directory called `cheta-local` in your HOME directory, and define a PYTHONLOCAL environment
-variable using either `bash` or `tcsh` syntax:
+Now we will make a new conda environment just for doing cheta archive maintenance.  This shows a good
+practice for doing development / experimental package updates with Ska3: leave your "flight Ska3"
+in a clean state corresponding to the most recent official (tested!) release, and check out new
+packages in a **clone** of the flight environment:
 ```
-mkdir $HOME/cheta-local
-export PYTHONLOCAL=$HOME/cheta-local  # bash
-       -- OR --
-setenv PYTHONLOCAL $HOME/cheta-local  # tcsh
-
-pip install -e git://github.com/{ username }/{ reponame }.git@{ tag name }#egg={ desired egg name }
+conda create --clone=ska3 --name ska3-cheta
+source activate ska3-cheta
 ```
-
+Now we will put the new version of cheta into our new environment by installing with `pip`
+directly from a branch/tag on GitHub.  The old versions of the `conda` *package manager* and 
+the `pip` *installer* that we use are not quite compatible, so we need to first uninstall
+the Ska.engarchive conda package and then install the new version with `pip`:
+```
+conda uninstall --force ska.engarchive
+pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47
+```
+Finally, let's check it out to confirm that it all worked:
+```
+cheta_update_client_archive --version
+# cheta_update_client_archive 4.47
+```
