@@ -6,7 +6,9 @@ cheta archive up to date.
 **A quick word on sizes and speeds**
 
 The data files that comprise the cheta archive take around 200 Gb circa late-2019. While
-this is large, it is within the storage capability of modern laptops. In contract, network speeds can present
+this is large, it is within the storage capability of modern laptops. 
+
+In contrast, network speeds can present
 a limitation for initial syncing: at 1 Mb/sec this would take 2.5 days, but if 10 Mb/sec can be
 sustained it takes only about 6 hours.  VPN servers can limit bandwidth substantially, so it
 is important to have an estimate of your transfer speed prior to diving in to copy the whole archive.
