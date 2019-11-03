@@ -1,5 +1,6 @@
-This tutorial will guide you through the steps of installing some or all of the
-cheta (AKA Ska engineering archive) data archive to a local directory on a 
+This tutorial will guide you through the steps of installing a subset or all of the
+[cheta](http://cxc.cfa.harvard.edu/mta/ASPECT/tool_doc/eng_archive/index.html)
+(AKA Ska engineering archive) data archive to a local directory on a 
 standalone laptop or desktop, followed by instructions on how to keep your 
 cheta archive up to date.
 
@@ -9,11 +10,21 @@ The data files that comprise the cheta archive take around 200 Gb circa late-201
 this is large, it is within the storage capability of modern laptops. 
 
 In contrast, network speeds can present
-a limitation for initial syncing: at 1 Mb/sec this would take 2.5 days, but if 10 Mb/sec can be
+a limitation for initial syncing: at 1 Mb/sec the whole archive would take 2.5 days, but if 10 Mb/sec can be
 sustained it takes only about 6 hours.  VPN servers can limit bandwidth substantially, so it
 is important to have an estimate of your transfer speed prior to diving in to copy the whole archive.
 
-## Installing the cheta data archive files
+**A quick word on the cheta vs. Ska engineering archive**
+
+The Ska engineering archive is being re-branded to cheta to make it easier to import
+and easier to say. This is not an acronym, though you can think "Chandra engineering
+telemetry archive" it that makes you happier. Mostly cheta means it is fast.  In any
+code you can replace `Ska.engarchive` with `cheta` (but the original will always work):
+```
+from cheta import fetch_eng as fetch
+```
+
+## Setup: installing cheta 4.47 (development version)
 
 At this time the tool for installing the cheta archive files is not available in the
 Ska3 flight environment, so for this tutorial we will run use a development version of
@@ -48,8 +59,20 @@ the Ska.engarchive conda package and then install the new version with `pip`:
 conda uninstall --force ska.engarchive
 pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47
 ```
-Finally, let's check it out to confirm that it all worked:
+
+## Installing a subset of the cheta archive
+
+**Windows**: start up MATLAB tools and select the development branch.  From there
+start typing at the MATLAB command prompt.  In all the examples, where you see
+`$ cheta_sync ...` you should instead type `!cheta_sync ...`.
+
+**MacOS / linux**: start by opening a linux command terminal and getting into the
+`ska3-cheta` environment with `source activate ska3-cheta`.
+
+First, let's confirm that you have the right version of cheta installed.  On Windows, 
 ```
-cheta_update_client_archive --version
-# cheta_update_client_archive 4.47
+$ cheta_sync --version
+cheta_update_client_archive 4.47
 ```
+
+
