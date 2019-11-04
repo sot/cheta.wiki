@@ -57,7 +57,7 @@ the `pip` *installer* that we use are not quite compatible, so we need to first 
 the Ska.engarchive conda package and then install the new version with `pip`:
 ```
 conda uninstall --force ska.engarchive
-pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47
+pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@add-content
 ```
 
 ## Installing some or all of the cheta archive
@@ -77,6 +77,18 @@ cheta_update_client_archive 4.47
 
 For this tutorial you need to be on a network that can see the ICXC web site.  To test, try loading https://icxc.cfa.harvard.edu/.
 
+### Using a test data archive for this tutorial
+
+In the commands below, you will see something like `[--data-root=.]`.  If you already
+have a local copy of the cheta archive on your laptop and want to do the tutorial "on the side",
+then include that option to instruct the commands to store data in that root directory.
+
+Most people can skip this, in which case the new data will be added in the standard location
+which you can discover with:
+```
+$ python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
+/Users/aldcroft/ska/data/eng_archive
+```
 
 ### File of MSIDs to copy
 
@@ -98,7 +110,7 @@ aacccd*
 
 Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use chimchim `131.142.113.4`.
 ```
-$ cheta_sync --data-root=. --add-msids=msid_specs \
+$ cheta_sync --add-msids=msid_specs [--data-root=.] \
   --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run
 ```
 
@@ -110,3 +122,42 @@ $ cheta_sync --data-root=. --add-msids=msid_specs \
   --server-data-root=<username>@ccosmos.cfa.harvard.edu
 ```
 
+### Try it out
+
+Let's look at the data.  We use a little trick to force cheta fetch to look at the
+local data we just created instead of the
+
+### Force archive to be out of date
+
+The next step is bringing your local cheta archive up to date with the server version.
+However, in this tutorial you have already synced with the latest available data, so
+doing an update will not actually do anything.  So we will apply a command to
+truncate data from the local archive to force it to be out of date.
+
+```
+$ python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
+/Users/aldcroft/ska/data/eng_archive
+$ cheta_update_server_archive --data-root=/Users/aldcroft/ska/data/eng_archive \
+ --truncate=2019-10-31 [--dry-run]
+```
+Note that this command is slightly dangerous so the default for `--data-root` is `.`
+to prevent accidentally wiping out your local Ska cheta archive.
+
+## Maintaining your local cheta archive
+
+The cheta server archive on the HEAD network (in `/proj/sot/ska/data/eng_archive`) is updated 
+every morning by 9am Eastern local.  In order to get your local cheta archive sync'ed to the
+primary server version you simply run this command:
+```
+$ cheta_sync [--data-root=.] [--dry-run]
+```
+This command has plenty of options (see `--help`) but most users will never need them.
+
+**Performance**
+
+On a fast network with an solid state hard drive, you can do a daily update of the *entire cheta archive* 
+in about 6 minutes.  You can catch up a month of data in about an hour or two.  With a slower network or slower hard drive it will take longer, with the hard drive speed being generally the more important factor.
+
+### Cron jobs
+
+We'll talk about this in a future session!  For now run it by hand as needed.
