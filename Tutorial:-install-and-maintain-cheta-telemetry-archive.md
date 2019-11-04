@@ -112,9 +112,11 @@ aacccd*
 ### Dry-run using remote server
 
 Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use chimchim `131.142.113.4`.
+
+*WINDOWS Users: you need to include the final `&` shown the examples to allow typing your password.*
 ```
 ! python -m cheta.update_client_archive --add-msids=msid_specs [--data-root=.] \
-  --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run
+  --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run [&]
 ```
 
 ### Copy data from remote server
@@ -122,7 +124,7 @@ Now we're finally ready for the copy, but let's do a dry-run to see what it will
 So let's do it:
 ```
 ! python -m cheta.update_client_archive --data-root=. --add-msids=msid_specs \
-  --server-data-root=<username>@ccosmos.cfa.harvard.edu
+  --server-data-root=<username>@ccosmos.cfa.harvard.edu [&]
 ```
 
 ### Force archive to be out of date
