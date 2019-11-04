@@ -22,7 +22,7 @@ is important to have an estimate of your transfer speed prior to diving in to co
 
 The Ska engineering archive is being re-branded to cheta to make it easier to import
 and easier to say. This is not an acronym, though you can think "Chandra engineering
-telemetry archive" it that makes you happier. Mostly cheta means it is fast.  In any
+telemetry archive" if that makes you happier. Mostly cheta means it is fast.  In any
 code you can replace `Ska.engarchive` with `cheta` (but the original will always work):
 ```
 from cheta import fetch_eng as fetch
