@@ -98,13 +98,15 @@ aacccd*
 
 Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use chimchim `131.142.113.4`.
 ```
-$ cheta_sync --data-root=. --add-msids=msid_specs --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run
+$ cheta_sync --data-root=. --add-msids=msid_specs \
+  --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run
 ```
 
 ### Copy data from remote server
 
 So let's do it:
 ```
-$ cheta_sync --data-root=. --add-msids=msid_specs --server-data-root=<username>@ccosmos.cfa.harvard.edu
+$ cheta_sync --data-root=. --add-msids=msid_specs \
+  --server-data-root=<username>@ccosmos.cfa.harvard.edu
 ```
 
