@@ -18,7 +18,7 @@ a limitation for initial syncing: at 1 Mb/sec the whole archive would take 2.5 d
 sustained it takes only about 6 hours.  VPN servers can limit bandwidth substantially, so it
 is important to have an estimate of your transfer speed prior to diving in to copy the whole archive.
 
-**A quick word on the cheta vs. Ska engineering archive**
+**Cheta vs. Ska engineering archive**
 
 The Ska engineering archive is being re-branded to cheta to make it easier to import
 and easier to say. This is not an acronym, though you can think "Chandra engineering
