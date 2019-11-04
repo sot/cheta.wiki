@@ -4,8 +4,9 @@ This tutorial will guide you through the steps of installing a subset or all of 
 standalone laptop or desktop, followed by instructions on how to keep your 
 cheta archive up to date.
 
-A key goal today is beta testing the software and process. The tools have not yet been
-released and therefore some of the process is a little awkward at the moment.
+*A key goal today is beta testing the software and process. The tools have not yet been
+released and therefore some of the process is a little awkward at the moment. It's
+quite possible something won't work, but we'll try to fix it!*
 
 **A quick word on sizes and speeds**
 
