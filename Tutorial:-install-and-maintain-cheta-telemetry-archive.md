@@ -89,9 +89,9 @@ There are three related ways to select MSIDs:
 
 So in your favorite editor create a file named `msid_specs` and enter the following:
 ```
-aopcadmd
 aacccd*
-*/1wrat
+# aopcadmd (275 Mb)
+# */1wrat (205 Mb)
 ```
 
 ### Dry-run using remote server
