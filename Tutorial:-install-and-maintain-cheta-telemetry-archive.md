@@ -4,6 +4,9 @@ This tutorial will guide you through the steps of installing a subset or all of 
 standalone laptop or desktop, followed by instructions on how to keep your 
 cheta archive up to date.
 
+A key goal today is beta testing the software and process. The tools have not yet been
+released and therefore some of the process is a little awkward at the moment.
+
 **A quick word on sizes and speeds**
 
 The data files that comprise the cheta archive take around 200 Gb circa late-2019. While
@@ -35,6 +38,11 @@ the cheta archive is to install cheta 4.47 from GitHub.
 
 This is already installed and available in the MATLAB tools `dev` branch. You should have
 received and followed separate instructions for syncing and activating the `dev` branch.
+Assuming you have done this, start up MATLAB, select the `dev` branch, and then
+start typing at the MATLAB command prompt with this setup command:
+```
+pyexec('update_path=True')
+```
 
 **MacOSX and linux users**
 
@@ -62,17 +70,12 @@ pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_ar
 
 ## Installing some or all of the cheta archive
 
-**Windows**: start up MATLAB tools and select the development branch.  From there
-start typing at the MATLAB command prompt.  In all the examples, where you see
-`$ cheta_sync ...` you should instead type `!cheta_sync ...`.
-
-**MacOS / linux**: start by opening a linux command terminal and getting into the
-`ska3-cheta` environment with `source activate ska3-cheta`.
+In the examples you will see commands beginning with `!`.  For Windows users you must type that `!` symbol.
+For MacOS/linux users, do NOT type the `!` symbol (instead pretend that is your command prompt).
 
 First, let's confirm that you have the right version of cheta installed.  On Windows, 
 ```
-$ cheta_sync --version
-cheta_update_client_archive 4.47
+! python -m cheta.update_client_archive --version
 ```
 
 For this tutorial you need to be on a network that can see the ICXC web site.  To test, try loading https://icxc.cfa.harvard.edu/.
@@ -86,7 +89,7 @@ then include that option to instruct the commands to store data in that root dir
 Most people can skip this, in which case the new data will be added in the standard location
 which you can discover with:
 ```
-$ python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
+! python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
 /Users/aldcroft/ska/data/eng_archive
 ```
 
@@ -110,7 +113,7 @@ aacccd*
 
 Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use chimchim `131.142.113.4`.
 ```
-$ cheta_sync --add-msids=msid_specs [--data-root=.] \
+! python -m cheta.update_client_archive --add-msids=msid_specs [--data-root=.] \
   --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run
 ```
 
@@ -118,14 +121,9 @@ $ cheta_sync --add-msids=msid_specs [--data-root=.] \
 
 So let's do it:
 ```
-$ cheta_sync --data-root=. --add-msids=msid_specs \
+! python -m cheta.update_client_archive --data-root=. --add-msids=msid_specs \
   --server-data-root=<username>@ccosmos.cfa.harvard.edu
 ```
-
-### Try it out
-
-Let's look at the data.  We use a little trick to force cheta fetch to look at the
-local data we just created instead of the
 
 ### Force archive to be out of date
 
@@ -135,10 +133,10 @@ doing an update will not actually do anything.  So we will apply a command to
 truncate data from the local archive to force it to be out of date.
 
 ```
-$ python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
+! python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
 /Users/aldcroft/ska/data/eng_archive
-$ cheta_update_server_archive --data-root=/Users/aldcroft/ska/data/eng_archive \
- --truncate=2019-10-31 [--dry-run]
+! python -m cheta.update_server_archive --data-root=<previous_output> \
+  --truncate=2019-10-31 [--dry-run]
 ```
 Note that this command is slightly dangerous so the default for `--data-root` is `.`
 to prevent accidentally wiping out your local Ska cheta archive.
@@ -149,7 +147,7 @@ The cheta server archive on the HEAD network (in `/proj/sot/ska/data/eng_archive
 every morning by 9am Eastern local.  In order to get your local cheta archive sync'ed to the
 primary server version you simply run this command:
 ```
-$ cheta_sync [--data-root=.] [--dry-run]
+! python -m cheta.update_client_archive [--data-root=.] [--dry-run]
 ```
 This command has plenty of options (see `--help`) but most users will never need them.
 
