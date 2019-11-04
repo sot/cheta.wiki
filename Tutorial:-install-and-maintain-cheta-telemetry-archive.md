@@ -144,6 +144,24 @@ truncate data from the local archive to force it to be out of date.
 Note that this command is slightly dangerous so the default for `--data-root` is `.`
 to prevent accidentally wiping out your local Ska cheta archive.
 
+## Check out
+
+First, get into Ska3 `ipython`.  Then:
+```
+# If you installed to the current working directory "." do this
+import os
+os.environ['ENG_ARCHIVE'] = os.path.abspath('.')
+
+# Now import fetch and get some data
+from cheta import fetch_eng as fetch
+%matplotlib
+dat = fetch.Msid('1wrat', '2019-10-25')
+dat.plot()
+
+# Print the available time range
+fetch.get_time_range('1wrat', 'fits')
+```
+
 ## Maintaining your local cheta archive
 
 The cheta server archive on the HEAD network (in `/proj/sot/ska/data/eng_archive`) is updated 
@@ -153,6 +171,8 @@ primary server version you simply run this command:
 ! python -m cheta.update_client_archive [--data-root=.] [--dry-run]
 ```
 This command has plenty of options (see `--help`) but most users will never need them.
+
+Now go back and do the steps in the previous `Check out` section to prove that it worked.
 
 **Performance**
 
