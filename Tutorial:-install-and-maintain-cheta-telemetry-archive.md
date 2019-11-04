@@ -60,7 +60,7 @@ conda uninstall --force ska.engarchive
 pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47
 ```
 
-## Installing a subset of the cheta archive
+## Installing some or all of the cheta archive
 
 **Windows**: start up MATLAB tools and select the development branch.  From there
 start typing at the MATLAB command prompt.  In all the examples, where you see
@@ -75,4 +75,36 @@ $ cheta_sync --version
 cheta_update_client_archive 4.47
 ```
 
+For this tutorial you need to be on a network that can see the ICXC web site.  To test, try loading https://icxc.cfa.harvard.edu/.
+
+
+### File of MSIDs to copy
+
+The list of MSIDs that you want to copy is provided to the `cheta_sync` tool in a file.
+There are three related ways to select MSIDs:
+
+1. MSIDs that match the name or pattern are included, for example `aopcadmd` or `aacccd*`.  Note that case does not matter.
+2. MSIDs with the same subsystem and sampling rate as given MSIDs are included. For example: `*/1wrat` gives all ACIS engineering telemetry with the same sampling as `1WRAT`.
+3. MSIDs with the same subsystem regardless of sampling rate, for example `**/3tscpos` gives all engineering SIM telemetry.
+
+So in your favorite editor create a file named `msid_specs` and enter the following:
+```
+aopcadmd
+aacccd*
+*/1wrat
+```
+
+### Dry-run using remote server
+
+Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use chimchim `131.142.113.4`.
+```
+$ cheta_sync --data-root=. --add-msids=msid_specs --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run
+```
+
+### Copy data from remote server
+
+So let's do it:
+```
+$ cheta_sync --data-root=. --add-msids=msid_specs --server-data-root=<username>@ccosmos.cfa.harvard.edu
+```
 
