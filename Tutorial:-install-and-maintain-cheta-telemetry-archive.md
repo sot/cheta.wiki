@@ -8,6 +8,16 @@ cheta archive up to date.
 released and therefore some of the process is a little awkward at the moment. It's
 quite possible something won't work, but we'll try to fix it!*
 
+**Cheta vs. Ska engineering archive**
+
+The Ska engineering archive is being re-branded to cheta to make it easier to import
+and easier to say. This is not an acronym, though you can think "Chandra engineering
+telemetry archive" if that makes you happier. Mostly cheta means it is fast.  In any
+code you can replace `Ska.engarchive` with `cheta` (but the original will always work):
+```
+from cheta import fetch_eng as fetch
+```
+
 **A quick word on sizes and speeds**
 
 The data files that comprise the cheta archive take around 200 Gb circa late-2019. While
@@ -20,16 +30,6 @@ is important to have an estimate of your transfer speed prior to diving in to co
 
 Using my cheap Seagate external 2Tb drive with USB 3.0, I see transfer speeds of 80-90 Mb/s, which
 translates to copying the entire archive in a bit less than an hour.
-
-**Cheta vs. Ska engineering archive**
-
-The Ska engineering archive is being re-branded to cheta to make it easier to import
-and easier to say. This is not an acronym, though you can think "Chandra engineering
-telemetry archive" if that makes you happier. Mostly cheta means it is fast.  In any
-code you can replace `Ska.engarchive` with `cheta` (but the original will always work):
-```
-from cheta import fetch_eng as fetch
-```
 
 ## Setup: installing cheta 4.47.1 (development version)
 
@@ -94,7 +94,7 @@ then include that option to instruct the commands to store data in that root dir
 Most people can skip this, in which case the new data will be added in the standard location
 which you can discover with:
 ```
-! python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
+! python -c "from cheta import fetch; print(fetch.msid_files.basedir)"
 /Users/aldcroft/ska/data/eng_archive
 ```
 
@@ -141,7 +141,7 @@ truncate 7 days of data from the local archive to force it to be out of date.  F
 are installing to the standard cheta archive location (instead of `--data-root=.`)
 then use this command to discover that directory name:
 ```
-! python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
+! python -c "from cheta import fetch; print(fetch.msid_files.basedir)"
 /Users/aldcroft/ska/data/eng_archive
 ```
 Now do the actual truncate command, first doing the `--dry-run` option:
