@@ -18,6 +18,9 @@ a limitation for initial syncing: at 1 Mb/sec the whole archive would take 2.5 d
 sustained it takes only about 6 hours.  VPN servers can limit bandwidth substantially, so it
 is important to have an estimate of your transfer speed prior to diving in to copy the whole archive.
 
+Using my cheap Seagate external 2Tb drive with USB 3.0, I see transfer speeds of 80-90 Mb/s, which
+translates to copying the entire archive in a bit less than an hour.
+
 **Cheta vs. Ska engineering archive**
 
 The Ska engineering archive is being re-branded to cheta to make it easier to import
