@@ -113,7 +113,7 @@ aacccd*
 
 ### Dry-run using remote server
 
-Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use chimchim `131.142.113.4`.
+Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use `chimchim`.
 
 *WINDOWS Users: you need to include the final `&` shown the examples to allow typing your password.*
 ```
