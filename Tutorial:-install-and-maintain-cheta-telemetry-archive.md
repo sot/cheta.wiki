@@ -177,7 +177,7 @@ The cheta server archive on the HEAD network (in `/proj/sot/ska/data/eng_archive
 every morning by 9am Eastern local.  In order to get your local cheta archive sync'ed to the
 primary server version you simply run this command:
 ```
-! python -m cheta.update_client_archive [--data-root=.] [--dry-run]
+! python -m cheta.update_client_archive [--data-root=.]
 ```
 This command has plenty of options (see `--help`) but most users will never need them.
 
