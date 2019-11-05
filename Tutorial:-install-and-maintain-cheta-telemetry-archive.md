@@ -101,14 +101,14 @@ The list of MSIDs that you want to copy is provided to the `cheta_sync` tool in 
 There are three related ways to select MSIDs:
 
 1. MSIDs that match the name or pattern are included, for example `aopcadmd` or `aacccd*`.  Note that case does not matter.
-2. MSIDs with the same subsystem and sampling rate as given MSIDs are included. For example: `*/1wrat` gives all ACIS engineering telemetry with the same sampling as `1WRAT`.
-3. MSIDs with the same subsystem regardless of sampling rate, for example `**/3tscpos` gives all engineering SIM telemetry.
+2. MSIDs with the same subsystem and sampling rate as given MSIDs are included. For example: `*/1wrat` gives all ACIS engineering telemetry nominally sampled at 16.4 sec, while `*/aopcadmd` gives all PCAD telemetry at 1.025 sampling.
+3. MSIDs with the same subsystem regardless of sampling rate, for example `**/3tscpos` gives all engineering SIM telemetry, while `**/aopcadmd` gives *all* PCAD telemetry (which is more than 100 Gb, see the [table of cheta archive content types](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-users#size-of-engineering-archive-content-types)
 
 So in your favorite editor create a file named `msid_specs` and enter the following:
 ```
 aacccd*
-# aopcadmd (275 Mb)
-# */1wrat (205 Mb)
+# aopcadmd (275 Mb for just this MSID)
+# */1wrat (205 Mb for all 16.4 sec ACIS engineering telemetry)
 ```
 
 ### Dry-run using remote server
