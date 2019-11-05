@@ -164,11 +164,11 @@ os.environ['ENG_ARCHIVE'] = os.path.abspath('.')
 # Now import fetch and get some data
 from cheta import fetch_eng as fetch
 %matplotlib
-dat = fetch.Msid('1wrat', '2019-10-25')
+dat = fetch.Msid('aacccdpt', '2019-10-25')
 dat.plot()
 
 # Print the available time range
-fetch.get_time_range('1wrat', 'fits')
+fetch.get_time_range('aacccdpt', 'fits')
 ```
 
 ## Maintaining your local cheta archive
