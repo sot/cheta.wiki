@@ -128,7 +128,7 @@ Now we're finally ready for the copy, but let's do a dry-run to see what it will
 
 So let's do it:
 ```
-! python -m cheta.update_client_archive --data-root=. --add-msids=msid_specs \
+! python -m cheta.update_client_archive --add-msids=msid_specs [--data-root=.] \
   --server-data-root=<username>@ccosmos.cfa.harvard.edu [&]
 ```
 
