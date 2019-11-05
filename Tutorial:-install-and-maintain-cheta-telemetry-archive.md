@@ -28,12 +28,12 @@ code you can replace `Ska.engarchive` with `cheta` (but the original will always
 from cheta import fetch_eng as fetch
 ```
 
-## Setup: installing cheta 4.47 (development version)
+## Setup: installing cheta 4.47.1 (development version)
 
 At this time the tool for installing the cheta archive files is not available in the
 Ska3 flight environment, so for this tutorial we will run use a development version of
 cheta (Ska.engarchive) that is available on GitHub.  So the zeroth step to installing
-the cheta archive is to install cheta 4.47 from GitHub.
+the cheta archive is to install cheta 4.47.1 from GitHub.
 
 **FOT MATLAB tools users**
 
@@ -74,9 +74,10 @@ pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_ar
 In the examples you will see commands beginning with `!`.  For Windows users you must type that `!` symbol.
 For MacOS/linux users, do NOT type the `!` symbol (instead pretend that is your command prompt).
 
-First, let's confirm that you have the right version of cheta installed.  On Windows, 
+First, let's confirm that you have the right version of cheta installed: 
 ```
 ! python -m cheta.update_client_archive --version
+update_client_archive.py 4.47.1
 ```
 
 For this tutorial you need to be on a network that can see the ICXC web site.  To test, try loading https://icxc.cfa.harvard.edu/.
