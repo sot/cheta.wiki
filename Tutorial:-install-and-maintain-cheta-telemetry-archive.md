@@ -134,16 +134,24 @@ So let's do it:
 The next step is bringing your local cheta archive up to date with the server version.
 However, in this tutorial you have already synced with the latest available data, so
 doing an update will not actually do anything.  So we will apply a command to
-truncate data from the local archive to force it to be out of date.
-
+truncate data from the local archive to force it to be out of date.  First, if you
+are installing to the standard cheta archive location (instead of `--data-dir=.`)
+then use this command to discover that directory name:
 ```
 ! python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
 /Users/aldcroft/ska/data/eng_archive
-! python -m cheta.update_server_archive --data-root=<previous_output> \
-  --truncate=2019-10-31 [--dry-run]
+```
+Now do the actual truncate command, first doing the `--dry-run` option:
+```
+! python -m cheta.update_archive --content=pcad5eng --data-root=<previous_output OR .> \
+  --truncate=2019-10-31 --dry-run
 ```
 Note that this command is slightly dangerous so the default for `--data-root` is `.`
-to prevent accidentally wiping out your local Ska cheta archive.
+to prevent accidentally wiping out your local Ska cheta archive. If you do not
+supply the `--content` option then the entire archive will be truncated.
+
+Note also that if your cheta archive gets corrupted during an update (e.g. power loss)
+then truncating the archive to a time before the update will often fix things.
 
 ## Check out
 
