@@ -69,7 +69,7 @@ the `pip` *installer* that we use are not quite compatible, so we need to first 
 the Ska.engarchive conda package and then install the new version with `pip`:
 ```
 conda uninstall --force ska.engarchive
-pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@add-content
+pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47.1
 ```
 
 ## Installing some or all of the cheta archive
