@@ -137,8 +137,8 @@ So let's do it:
 The next step is bringing your local cheta archive up to date with the server version.
 However, in this tutorial you have already synced with the latest available data, so
 doing an update will not actually do anything.  So we will apply a command to
-truncate data from the local archive to force it to be out of date.  First, if you
-are installing to the standard cheta archive location (instead of `--data-dir=.`)
+truncate 7 days of data from the local archive to force it to be out of date.  First, if you
+are installing to the standard cheta archive location (instead of `--data-root=.`)
 then use this command to discover that directory name:
 ```
 ! python -c 'from cheta import fetch; print(fetch.msid_files.basedir)'
@@ -147,7 +147,7 @@ then use this command to discover that directory name:
 Now do the actual truncate command, first doing the `--dry-run` option:
 ```
 ! python -m cheta.update_archive --content=pcad5eng --data-root=<previous_output OR .> \
-  --truncate=2019-10-31 --dry-run
+  --truncate=-7 --dry-run
 ```
 Note that this command is slightly dangerous so the default for `--data-root` is `.`
 to prevent accidentally wiping out your local Ska cheta archive. If you do not
@@ -167,7 +167,7 @@ os.environ['ENG_ARCHIVE'] = os.path.abspath('.')
 # Now import fetch and get some data
 from cheta import fetch_eng as fetch
 %matplotlib
-dat = fetch.Msid('aacccdpt', '2019-10-25')
+dat = fetch.Msid('aacccdpt', -14)  # 14 days before now
 dat.plot()
 
 # Print the available time range
