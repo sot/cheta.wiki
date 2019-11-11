@@ -40,13 +40,21 @@ the cheta archive is to install cheta 4.47.1 from GitHub.
 
 **FOT MATLAB tools users**
 
-This is already installed and available in the MATLAB tools `dev` branch. You should have
-received and followed separate instructions for syncing and activating the `dev` branch.
+This is already installed and available in the MATLAB tools `dev` branch. You should [follow these instructions](https://github.com/sot/eng_archive/wiki/Installing-Python-3-Dev-Branch-in-FOT-MATLAB-Tools) for syncing and activating the `dev` branch.
 Assuming you have done this, start up MATLAB, select the `dev` branch, and then
-start typing at the MATLAB command prompt with this setup command:
+type the following command at the MATLAB command prompt:
 ```
 pyexec('update_path=True')
 ```
+For syncing to work correctly, you will need to manually create the folder in which you plan to store the data.  By default, the Python tools will look for the folder:
+```
+%SKA%\Ska_data\data\eng_archive
+```
+where `%SKA%` is a windows environment variable set for you by the MATLAB FOT Tools.  You can check what this is using the following command in the MATLAB Command Window:
+```
+getenv('SKA')
+```
+If the `eng_archive` directory doesn't exist on you machine, you will need to create it and then restart MATLAB before continuing, or manually specify a different directory using the `--data-root` flag discussed later in this tutorial.
 
 **MacOSX and linux users**
 
@@ -158,10 +166,21 @@ then truncating the archive to a time before the update will often fix things.
 
 ## Check out
 
-First, get into Ska3 `ipython`.  Then:
+First, get into Ska3 `ipython`.
+
+For MATLAB FOT Tools users, this means executing the following command from the MATLAB Command Window:
+```
+starting_dir = cd(get_python_install_dir()); system('start_ipython.exe&'); cd(starting_dir);
+```
+
+Once you have `ipython` open you can test out the following python code:
 ```
 # If you installed to the current working directory "." do this
 import os
+# MATLAB FOT Tools Users Note: the following path needs to
+# be set to the absolute path of the data-root of your
+# choice, '.' will not work.  Also, you must us forward
+# slashes "/" in the path for this to work in ipython.
 os.environ['ENG_ARCHIVE'] = os.path.abspath('.')
 
 # Now import fetch and get some data
