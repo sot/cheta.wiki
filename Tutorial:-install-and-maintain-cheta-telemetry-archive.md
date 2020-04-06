@@ -31,18 +31,13 @@ is important to have an estimate of your transfer speed prior to diving in to co
 Using my cheap Seagate external 2Tb drive with USB 3.0, I see transfer speeds of 80-90 Mb/s, which
 translates to copying the entire archive in a bit less than an hour.
 
-## Setup: installing cheta 4.47.1 (development version)
+## Setup: installing cheta 4.47.3
 
-At this time the tool for installing the cheta archive files is not available in the
-Ska3 flight environment, so for this tutorial we will run use a development version of
-cheta (Ska.engarchive) that is available on GitHub.  So the zeroth step to installing
-the cheta archive is to install cheta 4.47.1 from GitHub.
+At this time the cheta archive package is available in the Ska3 flight environment, so no independent installation is necessary.
 
 **FOT MATLAB tools users**
 
-This is already installed and available in the MATLAB tools `dev` branch. You should [follow these instructions](https://github.com/sot/eng_archive/wiki/Installing-Python-3-Dev-Branch-in-FOT-MATLAB-Tools) for syncing and activating the `dev` branch.
-Assuming you have done this, start up MATLAB, select the `dev` branch, and then
-type the following command at the MATLAB command prompt:
+To initialize python in MATLAB, type the following command at the MATLAB command prompt:
 ```
 pyexec('update_path=True')
 ```
@@ -54,7 +49,7 @@ where `%SKA%` is a windows environment variable set for you by the MATLAB FOT To
 ```
 getenv('SKA')
 ```
-If the `eng_archive` directory doesn't exist on you machine, you will need to create it and then restart MATLAB before continuing, or manually specify a different directory using the `--data-root` flag discussed later in this tutorial.
+If the `eng_archive` directory doesn't exist on your machine, you will need to create it and then restart MATLAB before continuing, or manually specify a different directory using the `--data-root` flag discussed later in this tutorial.
 
 **MacOSX and linux users**
 
@@ -77,7 +72,7 @@ the `pip` *installer* that we use are not quite compatible, so we need to first 
 the Ska.engarchive conda package and then install the new version with `pip`:
 ```
 conda uninstall --force ska.engarchive
-pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47.1
+pip install --egg --no-deps --ignore-installed git+https://github.com/sot/eng_archive.git@4.47.3
 ```
 
 ## Installing some or all of the cheta archive
@@ -88,7 +83,7 @@ For MacOS/linux users, do NOT type the `!` symbol (instead pretend that is your 
 First, let's confirm that you have the right version of cheta installed: 
 ```
 ! python -m cheta.update_client_archive --version
-update_client_archive.py 4.47.1
+update_client_archive.py 4.47.3
 ```
 
 For this tutorial you need to be on a network that can see the ICXC web site.  To test, try loading https://icxc.cfa.harvard.edu/.
@@ -126,7 +121,7 @@ aacccd*
 
 Now we're finally ready for the copy, but let's do a dry-run to see what it will copy.  Instead of `ccosmos` you can use `chimchim`.
 
-*WINDOWS Users: you need to include the final `&` shown the examples to allow typing your password.*
+*WINDOWS Users: you need to include the final `&` shown the examples to allow typing your password. You will also need to set the --server-data-root to chimchim*
 ```
 ! python -m cheta.update_client_archive --add-msids=msid_specs [--data-root=.] \
   --server-data-root=<username>@ccosmos.cfa.harvard.edu --dry-run [&]
@@ -175,16 +170,22 @@ starting_dir = cd(get_python_install_dir()); system('start_ipython.exe&'); cd(st
 
 Once you have `ipython` open you can test out the following python code:
 ```
-# If you installed to the current working directory "." do this
 import os
-# MATLAB FOT Tools Users Note: the following path needs to
-# be set to the absolute path of the data-root of your
-# choice, '.' will not work.  Also, you must us forward
-# slashes "/" in the path for this to work in ipython.
-os.environ['ENG_ARCHIVE'] = os.path.abspath('.')
+# set the 'SKA' environment variable to the absolute path
+# of your --data-root.  The folder structure should look like:
+#
+#   [data_root]/data/eng_archive/data/[cheta data]
+#
+# where you set 'SKA' or --data-root to be [data_root]
+#
+os.environ['SKA'] = os.path.abspath('.')
 
 # Now import fetch and get some data
 from cheta import fetch_eng as fetch
+
+# Print location we are fetching from
+print(fetch.msid_files.basedir)
+
 %matplotlib
 dat = fetch.Msid('aacccdpt', -14)  # 14 days before now
 dat.plot()
