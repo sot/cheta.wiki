@@ -210,3 +210,26 @@ in about 6 minutes.  You can catch up a month of data in about an hour or two.  
 ### Cron jobs
 
 We'll talk about this in a future session!  For now run it by hand as needed.
+
+### Keeping up to date and what to do if you forget
+
+The cheta sync archive keeps the last 60 days of updates.  If you wait longer than that you will get a message like below when updating:
+```
+ERROR: unexpected discontinuity for full msid=1DEICACU content=acis2eng
+Looks like your archive is in a bad state, CONTACT your local Ska expert with this info:
+  First row0 in new data 19557749 != length of existing data 19406329
+```
+
+The way to recover from this is by using the `rsync` command to refresh your archive:
+```
+### Using kady for the data (SOT) ###
+rsync -av <user>@kady:/proj/sot/ska/data/eng_archive/data/ <local_SKA>/data/eng_archive/data/
+rm <local_SKA>/data/eng_archive/data/*/5min/last_date_id
+rm <local_SKA>/data/eng_archive/data/*/daily/last_date_id
+
+### Using GRETA for the data (FOT) ###
+rsync -av <user>@cheru:/proj/sot/ska/data/eng_archive/data/ <local_SKA>/data/eng_archive/data/
+# NOTE: the "rm" commands should not be necessary if you sync from cheru
+```
+On Windows machines, MATLAB FOT_Tools has an `rysnc` executable available in the directory 
+`FOT_Tools\local\tools\`
