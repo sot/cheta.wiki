@@ -20,9 +20,9 @@ Create a new file `p015.txt` with the following contents:
 Because of an issue in the script for adding MSIDs, the following step is required.
 (The issue is fixed in PR # xx).
 ```
-mv $SKA/data/eng_archive/data/acis3eng/colnames.pkl $SKA/data/eng_archive/data/acis3eng/colnames-bak.pkl
-mv $SKA/data/eng_archive/data/pcad3eng/colnames.pkl $SKA/data/eng_archive/data/pcad3eng/colnames-bak.pkl
-mv $SKA/data/eng_archive/data/pcad8eng/colnames.pkl $SKA/data/eng_archive/data/pcad8eng/colnames-bak.pkl
+mv $SKA/data/eng_archive/data/acis3eng/colnames.pickle $SKA/data/eng_archive/data/acis3eng/colnames-bak.pkl
+mv $SKA/data/eng_archive/data/pcad3eng/colnames.pickle $SKA/data/eng_archive/data/pcad3eng/colnames-bak.pkl
+mv $SKA/data/eng_archive/data/pcad8eng/colnames.pickle $SKA/data/eng_archive/data/pcad8eng/colnames-bak.pkl
 ```
 
 Now you can do the sync with one of the following:
