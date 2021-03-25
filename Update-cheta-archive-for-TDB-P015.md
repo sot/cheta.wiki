@@ -53,7 +53,7 @@ $ ipython
 from cheta import fetch
 for msid in ('1AHITMPF', '1OATMF', '1OATMST'):
     for stat in (None, '5min', 'daily'):
-        dat = fetch.Msid('1AHITMPF', '2021:080', '2021:085', stat=stat)
+        dat = fetch.Msid(msid, '2021:080', '2021:085', stat=stat)
         print(msid, stat)
         print(dat.vals)
 ```
