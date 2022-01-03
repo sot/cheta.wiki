@@ -232,3 +232,103 @@ rsync -av --existing <user>@cheru:/proj/sot/ska/data/eng_archive/data/ <local_SK
 ```
 On Windows machines, MATLAB FOT_Tools has an `rysnc` executable available in the directory 
 `FOT_Tools\local\tools\`
+
+### Appendix: approximate sizes of cheta archive content types
+
+Circa 2021 here were the directory file sizes for each content type.
+```
+953M	acis2eng
+224M	acis3eng
+235M	acis4eng
+1.0G	acisdeahk
+762M	angleephem
+243M	ccdm10eng
+2.6G	ccdm11eng
+748M	ccdm12eng
+380M	ccdm13eng
+ 11M	ccdm14eng
+ 19M	ccdm15eng
+463M	ccdm1eng
+399M	ccdm2eng
+139M	ccdm3eng
+4.4G	ccdm4eng
+407M	ccdm5eng
+575M	ccdm7eng
+639M	ccdm8eng
+510M	cpe1eng
+273M	dp_acispow128
+956M	dp_eps16
+164M	dp_eps8
+400M	dp_orbit1280
+626M	dp_pcad1
+450M	dp_pcad16
+1.0G	dp_pcad32
+6.2G	dp_pcad4
+ 18G	dp_thermal1
+1.1G	dp_thermal128
+437M	ephhk
+ 57M	ephin1eng
+ 88M	ephin2eng
+2.9G	eps10eng
+750M	eps1eng
+217M	eps2eng
+706M	eps3eng
+200M	eps4eng
+118M	eps5eng
+691M	eps6eng
+486M	eps7eng
+5.3G	eps9eng
+179M	hrc0hk
+388M	hrc0ss
+122M	hrc2eng
+392M	hrc4eng
+114M	hrc5eng
+5.0M	hrc7eng
+1.6G	lunarephem0
+675M	lunarephem1
+263M	misc1eng
+357M	misc2eng
+126M	misc3eng
+617M	misc4eng
+ 85M	misc5eng
+112M	misc6eng
+242M	misc7eng
+897M	misc8eng
+249M	obc3eng
+1.9G	obc4eng
+353M	obc5eng
+1.7G	orbitephem0
+709M	orbitephem1
+144M	pcad10eng
+ 76M	pcad11eng
+656M	pcad12eng
+952M	pcad13eng
+264M	pcad14eng
+7.7G	pcad15eng
+ 62G	pcad3eng
+397M	pcad4eng
+881M	pcad5eng
+758M	pcad6eng
+ 21G	pcad7eng
+ 28G	pcad8eng
+8.6M	pcad9eng
+1.2G	prop1eng
+582M	prop2eng
+116M	sim1eng
+ 57M	sim21eng
+ 57M	sim2eng
+315M	sim3eng
+ 92M	sim_mrg
+ 61M	simcoor
+125M	simdiag
+186M	sms1eng
+ 75M	sms2eng
+1.5G	solarephem0
+604M	solarephem1
+572M	tel1eng
+259M	tel2eng
+589M	tel3eng
+764M	thm1eng
+176M	thm2eng
+186M	thm3eng
+```
